@@ -15,6 +15,12 @@ For a step-by-step guide, see [How to Deploy a Node.js App on DollarDeploy](http
 
 Your app runs as an isolated **systemd** service on your own server — no Docker, no lock-in, at a price you chose.
 
+## Cron jobs
+
+`/api/cron` is an endpoint for a [DollarDeploy cron job](https://docs.dollardeploy.com/cron). Create an **HTTP request** cron on the app with path `/api/cron`, then **redeploy** once so the app receives the generated `CRON_SECRET`. The endpoint checks the `Authorization: Bearer $CRON_SECRET` header and returns `{"ok":true,...}`.
+
+`GET /api/health` is a health check.
+
 ## Run locally
 
 ```bash

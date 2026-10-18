@@ -1,6 +1,7 @@
 const express = require('express');
-const path = require('path');
+const path = require('node:path');
 const indexRouter = require('./routes/index');
+const apiRouter = require('./routes/api');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,6 +12,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Use the router for handling routes
 app.use('/', indexRouter);
+
+// JSON API: health check and cron endpoint
+app.use('/api', apiRouter);
 
 // Catch-all route for handling 404 errors
 app.use((req, res, next) => {

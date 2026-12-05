@@ -12,5 +12,8 @@
   "scripts": {
     "build": "true",
     "start": "node app.js"
+  },
+  "overrides": {
+    "body-parser": "1.20.9"
   }
 }
